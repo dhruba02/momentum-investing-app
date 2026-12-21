@@ -12,18 +12,32 @@ Designed, built and operated by Dhrubajyoti Das, with AI as build partner.
 ## Architecture
 ```mermaid
 flowchart LR
-    NSE[(NSE website)] --> S1[1 Ingest prices] & S2[2 Ingest corporate actions]
-    S1 & S2 --> S3[3 Adjust prices<br/>bonus / split]
-    S3 --> S4[4 Stock ranking<br/>Top 30 / Top 10]
-    S4 --> S5[5 Regime gate<br/>M1 & M2]
-    S5 --> S6[6 Build PDF report]
-    S6 <--> LLM[LLM API<br/>report commentary]
-    S6 --> Mail[Email via Azure Communication Services]
-    subgraph Azure
-      Job[Container Apps scheduled job<br/>Mon-Fri 07:00 IST] -.runs.-> S1
-      ADLS[(ADLS Gen2 · Delta Lake tables)]
-      KV[Key Vault<br/>LLM API key]
+    NSE[("NSE website")]
+    S1["1. Ingest prices"]
+    S2["2. Ingest corporate actions"]
+    S3["3. Adjust prices (bonus, split)"]
+    S4["4. Stock ranking (Top 30, Top 10)"]
+    S5["5. Regime gate (M1, M2)"]
+    S6["6. Build PDF report"]
+    LLM["LLM API: report commentary"]
+    MAIL["Email via Azure Communication Services"]
+    NSE --> S1
+    NSE --> S2
+    S1 --> S3
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 -->|"signals and Top 10"| LLM
+    LLM -->|"commentary"| S6
+    S6 --> MAIL
+    subgraph AZ["Azure"]
+        JOB["Container Apps scheduled job, Mon-Fri 07:00 IST"]
+        ADLS[("ADLS Gen2, Delta Lake tables")]
+        KV["Key Vault: LLM API key"]
     end
+    JOB -.->|"runs"| S1
+    KV -.->|"API key"| S6
 ```
 Each stage reads and writes Delta tables on ADLS; **the tables are the contract
 between stages**, so stages can be re-run, tested or backfilled independently.
