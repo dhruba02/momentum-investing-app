@@ -1,0 +1,10 @@
+# Allow-list: send nothing to the build except the files the image needs.
+*
+!requirements-docker.txt
+!run_all.py
+!eod_fetch.py
+!corporate_actions_fetch.py
+!corp_action_adjusted_price_data.py
+!momentum_pipeline.py
+!regime_check_daily.py
+!generate_report.py

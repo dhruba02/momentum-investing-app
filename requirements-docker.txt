@@ -1,0 +1,25 @@
+# Container package list (Phase B). Pinned to the laptop's tested versions
+# (conda env momentum_v2, Python 3.11.15, checked 26-Sep-2026).
+# Laptop keeps using ../requirements.txt -- this file is for the Azure image only.
+
+# Core data
+pandas==2.2.2
+numpy==2.4.6
+pyarrow==24.0.0
+deltalake==1.6.0
+python-dateutil==2.9.0.post0
+openpyxl==3.1.5            # needed by momentum_pipeline.py Excel export (PIPELINE mode)
+nse[http2]==5.1.3           # [http2] = HTTP/2 add-on needed by NSE(..., use_http2=True)
+
+# Azure
+azure-core==1.41.0
+azure-identity==1.25.3
+azure-keyvault-secrets==4.11.0
+azure-storage-blob==12.29.0
+azure-storage-file-datalake==12.24.0
+azure-communication-email==1.1.0
+
+# Report
+anthropic==1.8.0
+reportlab==5.0.1
+matplotlib==3.10.9
